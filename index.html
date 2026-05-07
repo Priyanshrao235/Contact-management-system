@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Management System</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+      url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3");
+      background-size:cover;
+      background-position:center;
+      color:white;
+      padding:30px;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:auto;
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:10px;
+      font-size:45px;
+      color:#00ffd5;
+    }
+
+    .subtitle{
+      text-align:center;
+      margin-bottom:40px;
+      color:#ddd;
+      font-size:18px;
+    }
+
+    /* Form */
+
+    .contact-form{
+      background:rgba(255,255,255,0.12);
+      backdrop-filter:blur(8px);
+      padding:30px;
+      border-radius:18px;
+      margin-bottom:40px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.4);
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:15px;
+    }
+
+    .contact-form input{
+      padding:14px;
+      border:none;
+      border-radius:8px;
+      font-size:16px;
+      outline:none;
+    }
+
+    .contact-form button{
+      margin-top:20px;
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:8px;
+      background:#00ffd5;
+      color:black;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .contact-form button:hover{
+      background:white;
+    }
+
+    /* Search */
+
+    .search-box{
+      margin-bottom:30px;
+      text-align:center;
+    }
+
+    .search-box input{
+      width:100%;
+      max-width:500px;
+      padding:14px;
+      border:none;
+      border-radius:8px;
+      font-size:16px;
+    }
+
+    /* Contact Cards */
+
+    .contact-list{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+    }
+
+    .contact-card{
+      background:rgba(255,255,255,0.12);
+      backdrop-filter:blur(8px);
+      padding:25px;
+      border-radius:18px;
+      box-shadow:0 5px 20px rgba(0,0,0,0.4);
+      transition:0.3s;
+    }
+
+    .contact-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .contact-card h2{
+      color:#00ffd5;
+      margin-bottom:15px;
+    }
+
+    .contact-card p{
+      margin:10px 0;
+      font-size:16px;
+    }
+
+    .buttons{
+      margin-top:18px;
+      display:flex;
+      gap:10px;
+    }
+
+    .editBtn,
+    .deleteBtn{
+      flex:1;
+      padding:10px;
+      border:none;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .editBtn{
+      background:#00ffd5;
+      color:black;
+    }
+
+    .deleteBtn{
+      background:red;
+      color:white;
+    }
+
+    .editBtn:hover{
+      background:white;
+    }
+
+    .deleteBtn:hover{
+      opacity:0.8;
+    }
+
+    /* Responsive */
+
+    @media(max-width:768px){
+
+      h1{
+        font-size:32px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>📱 Contact Management System</h1>
+    <p class="subtitle">Manage your contacts easily with add, search & delete features</p>
+
+    <!-- Contact Form -->
+
+    <div class="contact-form">
+
+      <div class="form-grid">
+
+        <input type="text" id="name" placeholder="Enter Name">
+        <input type="email" id="email" placeholder="Enter Email">
+        <input type="number" id="phone" placeholder="Enter Phone Number">
+        <input type="text" id="city" placeholder="Enter City">
+
+      </div>
+
+      <button onclick="addContact()">Add Contact</button>
+
+    </div>
+
+    <!-- Search -->
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search Contact..." onkeyup="searchContact()">
+    </div>
+
+    <!-- Contact List -->
+
+    <div class="contact-list" id="contactList">
+
+      <!-- Default Contact -->
+
+      <div class="contact-card">
+        <h2>Priyansh</h2>
+        <p>📧 priyansh@gmail.com</p>
+        <p>📞 9876543210</p>
+        <p>📍 West Bengal</p>
+
+        <div class="buttons">
+          <button class="editBtn">Edit</button>
+          <button class="deleteBtn" onclick="this.parentElement.parentElement.remove()">Delete</button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const contactList = document.getElementById("contactList");
+
+    // Add Contact
+
+    function addContact(){
+
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const phone = document.getElementById("phone").value;
+      const city = document.getElementById("city").value;
+
+      if(name === "" || email === "" || phone === "" || city === ""){
+        alert("Please fill all fields!");
+        return;
+      }
+
+      const card = document.createElement("div");
+      card.classList.add("contact-card");
+
+      card.innerHTML = `
+        <h2>${name}</h2>
+        <p>📧 ${email}</p>
+        <p>📞 ${phone}</p>
+        <p>📍 ${city}</p>
+
+        <div class="buttons">
+          <button class="editBtn">Edit</button>
+          <button class="deleteBtn">Delete</button>
+        </div>
+      `;
+
+      // Delete Function
+
+      card.querySelector(".deleteBtn").addEventListener("click", () => {
+        card.remove();
+      });
+
+      // Edit Function
+
+      card.querySelector(".editBtn").addEventListener("click", () => {
+
+        document.getElementById("name").value = name;
+        document.getElementById("email").value = email;
+        document.getElementById("phone").value = phone;
+        document.getElementById("city").value = city;
+
+        card.remove();
+
+      });
+
+      contactList.appendChild(card);
+
+      // Clear Inputs
+
+      document.getElementById("name").value = "";
+      document.getElementById("email").value = "";
+      document.getElementById("phone").value = "";
+      document.getElementById("city").value = "";
+
+    }
+
+    // Search Contact
+
+    function searchContact(){
+
+      const input = document.getElementById("searchInput").value.toLowerCase();
+
+      const cards = document.querySelectorAll(".contact-card");
+
+      cards.forEach(card => {
+
+        const text = card.innerText.toLowerCase();
+
+        if(text.includes(input)){
+          card.style.display = "block";
+        }else{
+          card.style.display = "none";
+        }
+
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>
